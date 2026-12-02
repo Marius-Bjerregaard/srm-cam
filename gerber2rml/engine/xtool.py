@@ -29,7 +29,11 @@ import time
 from dataclasses import dataclass, field, replace
 from pathlib import Path
 
-HOST = "201.234.3.1"
+from gerber2rml.platform import xtool_usb_host
+
+# Where the laser is when its own network cannot be found from here: the
+# address xTool gives for this OS (201.234.3.1 on Windows, .4.1 on a Mac).
+HOST = xtool_usb_host()
 # The laser hands this computer an address on its own USB network and sits at
 # .1 of it. Which network differs from laser to laser: the lab's F1 Ultra is
 # 201.234.3.x, another answered on 201.234.4.x (2026-11-20) - and with HOST
@@ -1182,6 +1186,16 @@ DEFAULT_TRACES_RECIPE = TracesRecipe()
 # curtain-drive board: every net isolated, no fine trace burnt, about five
 # minutes against two hours on the mill.
 FR4_TRACES_RECIPE = TracesRecipe(power=100.0, speed=1000.0, frequency=30.0, passes=20)
+# The default since students' boards came off the laser with shorts (Nov
+# 2026): the proven recipe with half as many passes again and twice the
+# rings. 30 passes at 1000 mm/s is inside the dose window the exposure grid
+# found (600 x 20 is the dose of 33 at 1000) and is what the edge of the
+# field has had all along. 12 rings clear 0.43 mm from every copper edge:
+# a trench a spot of copper left behind does not bridge, and solder neither.
+# The proven recipe stays in the list, for a board that needs its 0.22 mm.
+STURDY_TRACE_OFFSETS = 12
+STURDY_TRACES_RECIPE = TracesRecipe(power=100.0, speed=1000.0, frequency=30.0,
+                                    passes=30, offsets=STURDY_TRACE_OFFSETS)
 WIDE_TRACES_RECIPE = TracesRecipe(offsets=10)
 MOAT_HATCH_RECIPE = TracesRecipe(strategy="moat", lines_per_cm=240.0)
 RUBOUT_TRACES_RECIPE = TracesRecipe(strategy="rubout", lines_per_cm=240.0)
