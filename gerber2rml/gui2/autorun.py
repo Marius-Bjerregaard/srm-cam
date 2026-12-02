@@ -2153,10 +2153,8 @@ class AutoRunPage(inspector.Page):
         self.made_btns["files"].setEnabled(self.run_dir is not None)
         # First line of every run.log: a log sent in from another computer
         # did not say which version had written it (2026-11-26).
-        import platform
-        from gerber2rml import __version__
-        self._log("SRM-CAM %s on %s %s" % (__version__, platform.system(),
-                                           platform.release()))
+        from gerber2rml import __version__, platform as plat
+        self._log("SRM-CAM %s on %s" % (__version__, plat.os_description()))
 
     def _log(self, text):
         if getattr(self, "run_dir", None) is None:

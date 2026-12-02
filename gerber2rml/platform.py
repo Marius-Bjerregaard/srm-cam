@@ -189,6 +189,14 @@ XTOOL_USB_HOST_WINDOWS = "201.234.3.1"
 XTOOL_USB_HOST_MACOS = "201.234.4.1"
 
 
+def os_description():
+    """The OS this runs on and its release, e.g. ``Darwin 25.0.0``, for the
+    first line of a run log: a log sent in from another computer has to say
+    what it came from."""
+    import platform as _stdlib_platform
+    return "%s %s" % (_stdlib_platform.system(), _stdlib_platform.release())
+
+
 def xtool_usb_host(platform=None):
     """Where the xTool F1 Ultra answers when it is plugged in by USB.
 
